@@ -2,37 +2,80 @@
     padding: 0;
     margin: 0;
     border: none;
-    
 }
 body{
-    
     width: 100%;
     height: 100%;
-    background-image: linear-gradient(to right,rgb(0, 0, 0),rgb(0, 85, 254));
+    background: linear-gradient(to right,rgb(0, 0, 0),rgb(0, 85, 254));
     gap: 100px;
+}
+nav details div{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+nav details{
+    transition: all 0.3s ease;
+    cursor: pointer;
+    justify-content: center;
+    align-items: center;
+}
+nav details:hover{
+    transform: scale(1.1);
+}
+nav button i{
+    
+    display: none !important;
+    
+}
+#equal{
+    display: none;
+    font-size: 30px;
+    background-color: transparent;
+    color: white;
+}
+#equal:focus ul{
+    visibility: visible;
+    opacity: 1;
+}
+#equal ul{
+    list-style: none;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    right: -40px;
+    top: -90px;
+    padding-left: 100px;
+    font-size: large;
+    height: 160px;
+    width: 150px;
+    gap: 20px;
+    border-radius: 10px;
+    padding: 10px 0;
+    box-shadow: 0 0px 4px white;
+    opacity: 0;
+    transition: all 1s;
+    
+}
+#equal ul li{
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 nav ul{
     display: flex;
     list-style: none;
     font-size: 20px;
-    
 }
-nav li{
-    
-    transition: all 0.3s;
-} 
-li:hover{
-    transform: translateY(-5px);
+nav ul li{
+    transition: all 0.3s ease;
+}
+nav ul li:hover{
+    transform: scale(1.1);
+}
 
-}
-nav details{
-    
-    transition: all 0.3s;
-} 
-details:hover{
-    transform: translateY(-5px);
-
-}
 strong{
     color: blue;
 }
@@ -135,7 +178,7 @@ form p{
     right:15px;
 }
 section img{
-    border-radius: 20px 80px ;
+    border-radius: 80px ;
     top: 0;
     right: 0;
     width: 450px;
@@ -200,15 +243,17 @@ aside div{
     align-items: center;
 }
 article{
-    
-    justify-content: space-between;
+    display: flex;
+    justify-content: center;
     align-items: center;
     color: aliceblue;
     height: 650px;
     width: 100%;
+    gap: 200px;
     
 
 }
+
 article img{
     width: 120px;
     height: 120px;
@@ -222,7 +267,6 @@ article h1 {
 
 article .img{
     display: flex;
-    
     justify-content: space-between;
     align-items: center;
     padding: 100px;
@@ -239,9 +283,10 @@ article h3{
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 10px;
+    padding-right: 470px;
 }
 article h2{
+    padding-right: 680px;
     font-size: 40px;
 }
 
@@ -260,15 +305,12 @@ jesser{
     gap: 40px;
 }
 footer{
-    width: 100%;
-    height: 100px;
     background-color: black;
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     gap: 20px;
-    
 }
 footer p{
     color: white;
@@ -276,7 +318,6 @@ footer p{
 
 }
 section img, aside img {
- 
  transform: scale(0.8);
   animation: img 2s ease forwards;
 }
@@ -320,10 +361,13 @@ section , aside , nav ,article {
         padding: 30px;
     }
     article{
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
         padding: 30px;
     }
-    article img{
-        padding: 30px;
+    article .img{
+        padding: 50px;
     }
     
     footer{
@@ -349,8 +393,8 @@ aside{
     article{
         padding: 20px;
     }
-    article img{
-        padding: 20px;
+    article .img{
+        padding: 30px;
     }
     footer{
         padding: 20px;
@@ -360,53 +404,60 @@ aside{
     nav {
         flex-direction: column;   
         padding-left: 20px;
+  }
+    nav ul {
+        flex-direction: column;
+        padding-left: 20px;
+  }
+  #equal{
+        display: block !important;
         
-
-  }
-    nav ul{
+    }
+    nav ul li{
+        display: none;
+    }
+    nav ul i{
+        display: block !important;
+    }
+    nav div{
+        display: flex;
+        overflow-y: auto;
+        gap: 10px;
+    }
+    nav details{
         flex-direction: column;
-        padding-left: 20px;
-  }
-
-    details{
-        flex-direction: column;
-        padding-left: 20px;
+        padding-right: 50px;
+        padding-top: -90px;
   }
     section {
         flex-direction: column;   
         padding-left: 20px;
-        
 }
     section img{
         width: 200px;
         height: 250px;
         flex-direction: column;   
         padding-left: 20px;
-        
 }
     section h1 {
     font-size: 30px;
   }
-
   section p {
     font-size: 16px;
   }
     aside{
         flex-direction: column;
         padding-left: 20px;
-        
     }
     aside img{
         width: 200px;
         height: 250px;
         flex-direction: column;
         padding-left: 20px;
-        
     }
     aside h1 {
     font-size: 30px;
   }
-
   aside p {
     font-size: 16px;
   }
@@ -415,24 +466,34 @@ aside{
     padding-left:20px ;
   }
     article{
-        width: 100px;
-        height: 150px;
+        justify-content: space-between;
+        align-items: center;
+        flex-direction: column;
+        height: 550px;
         padding: 5px;
-        
     }
-    article div{
+    article .img{
+        justify-content: space-between;
+        align-items: center;
         width: 100px;
         height: 150px;
         padding: 10px;
+        gap: 100px;
+    }
+    article h3{
+        font-size: 20px;
+        padding-right:350px ;
     }
     article h1 {
+    font-size: 50px;
+  }
+  article h2 {
     font-size: 30px;
+    padding-right:450px ;
   }
-
-  article p {
-    font-size: 16px;
+  article li {
+    font-size: 20px;
   }
-    
 }
 @media (max-width:800px){
     article{
@@ -444,5 +505,4 @@ aside{
         flex-direction: column;
         padding-left: 20px;
     }
-    
 }
